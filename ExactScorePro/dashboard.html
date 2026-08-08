@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExactScorePro - Tableau de Bord</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand"><span>⚽</span> ExactScorePro v3.0</div>
+        <div class="nav-actions">
+            <button onclick="logout()" class="btn-logout">🚪 Déconnexion</button>
+        </div>
+    </nav>
+    
+    <div class="main-container">
+        <div class="panel panel-left">
+            <div class="panel-header"><h2>📊 Données Historiques</h2></div>
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('last24h')">24 Heures</button>
+                <button class="tab" onclick="switchTab('yesterday')">Hier</button>
+                <button class="tab" onclick="switchTab('before')">Avant-Hier</button>
+                <button class="tab" onclick="switchTab('upcoming')">À Venir</button>
+            </div>
+            <div id="tab-last24h" class="tab-content active">
+                <textarea id="data24h" placeholder="Collez les résultats des dernières 24h..."></textarea>
+                <button class="btn-save" onclick="saveData('24h')">💾 Sauvegarder 24h</button>
+            </div>
+            <div id="tab-yesterday" class="tab-content">
+                <textarea id="dataYesterday" placeholder="Collez les résultats d'hier..."></textarea>
+                <button class="btn-save" onclick="saveData('yesterday')">💾 Sauvegarder Hier</button>
+            </div>
+            <div id="tab-before" class="tab-content">
+                <textarea id="dataBefore" placeholder="Collez les résultats d'avant-hier..."></textarea>
+                <button class="btn-save" onclick="saveData('before')">💾 Sauvegarder Avant-Hier</button>
+            </div>
+            <div id="tab-upcoming" class="tab-content">
+                <textarea id="dataUpcoming" placeholder="Collez les matchs à venir avec cotes...
+
+Format :
+MATCH: Osasuna vs Rayo Vallecano
+ODDS: 1=3.64, X=3.085, 2=2.07, O2.5=2.975, U2.5=1.38, BTTS_O=2.455, BTTS_N=1.525
+---
+MATCH: Getafe vs Villarreal
+ODDS: 1=2.29, X=4.39, 2=2.37, O3.5=1.66, U3.5=2.22, BTTS_O=1.23, BTTS_N=3.73
+                "></textarea>
+                <button class="btn-save" onclick="saveData('upcoming')">💾 Sauvegarder Matchs</button>
+            </div>
+            <div class="quick-stats">
+                <div class="stat-item"><span class="stat-value" id="count24h">0</span><span class="stat-label">Matchs 24h</span></div>
+                <div class="stat-item"><span class="stat-value" id="countYesterday">0</span><span class="stat-label">Matchs Hier</span></div>
+                <div class="stat-item"><span class="stat-value" id="countBefore">0</span><span class="stat-label">Matchs Av-Hier</span></div>
+                <div class="stat-item"><span class="stat-value" id="countUpcoming">0</span><span class="stat-label">À prédire</span></div>
+            </div>
+        </div>
+        
+        <div class="panel panel-right">
+            <div class="panel-header">
+                <h2>🎯 Prédictions</h2>
+                <button class="btn-analyze" onclick="runAnalysis()">🔍 Lancer l'analyse</button>
+            </div>
+            <div class="summary-cards" id="summaryCards">
+                <div class="summary-card overdue">
+                    <span class="summary-value" id="overdueCount">0</span>
+                    <span class="summary-label">Haute qualité</span>
+                </div>
+                <div class="summary-card double">
+                    <span class="summary-value" id="doubleCount">0</span>
+                    <span class="summary-label">Qualité moyenne</span>
+                </div>
+                <div class="summary-card confidence">
+                    <span class="summary-value" id="avgConf">0</span>
+                    <span class="summary-label">Faible qualité</span>
+                </div>
+            </div>
+            <div id="predictionsContainer" class="predictions-container">
+                <div class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <p>Chargez les données et lancez l'analyse</p>
+                </div>
+            </div>
+            <div id="combinationPanel" class="combination-panel" style="display:none;">
+                <h3>🔥 Combinaison Recommandée (2 matchs)</h3>
+                <div id="combinationContent"></div>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>ExactScorePro v3.0 • Modèle calibré sur 199 matchs • Taux de réussite validé : 67% top 3</p>
+    </footer>
+    
+    <!-- ORDRE IMPORTANT DES SCRIPTS -->
+    <script src="config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dataManager.js"></script>
+    <script src="js/predictor.js"></script>
+    <script src="js/oddsAnalyzer.js"></script>
+    <script src="js/qualityEngine.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>
